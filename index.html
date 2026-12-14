@@ -10,211 +10,244 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,560;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#faf8f4;
-    --ink:#191613;
-    --muted:#6f6a61;
-    --accent:#1e4d3a;
-    --hairline:#e3ddd2;
+    --bg:#0b0b0d;
+    --bg2:#101013;
+    --ink:#ece7df;
+    --muted:#8f8a80;
+    --gold:#c9a45c;
+    --line:rgba(236,231,223,.13);
     --serif:"Fraunces",Georgia,"Times New Roman",serif;
     --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:var(--sans);
-    font-size:17px;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
+    background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
   }
-  ::selection{background:var(--accent);color:var(--paper)}
-  a{color:var(--accent);text-decoration:none}
+  ::selection{background:var(--gold);color:#0b0b0d}
+  a{color:var(--gold);text-decoration:none}
   a:hover{text-decoration:underline;text-underline-offset:3px}
-  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-
-  .wrap{max-width:760px;margin:0 auto;padding:0 28px}
-
-  /* ---------- top bar ---------- */
-  .topbar{
-    display:flex;justify-content:space-between;align-items:baseline;gap:16px;
-    padding:34px 0 0;
-    font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
-  }
-  .topbar .name{color:var(--ink);font-weight:600}
-  .topbar .route{white-space:nowrap}
+  a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
 
   /* ---------- hero ---------- */
-  .hero{padding:11vh 0 9vh}
-  .eyebrow{
-    font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);
-    font-weight:600;margin-bottom:28px;
+  .hero{
+    min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+    padding:48px 0;position:relative;
+    background:
+      radial-gradient(900px 520px at 85% -10%,rgba(201,164,92,.14),transparent 60%),
+      radial-gradient(700px 500px at -10% 110%,rgba(201,164,92,.07),transparent 60%);
   }
+  .hero .name{
+    font-size:13px;letter-spacing:.34em;text-transform:uppercase;font-weight:600;
+    display:flex;align-items:center;gap:18px;margin-bottom:7vh;
+  }
+  .hero .name::after{content:"";height:1px;flex:0 0 72px;background:var(--gold)}
   h1{
-    font-family:var(--serif);
-    font-weight:340;
-    font-size:clamp(44px,8.5vw,84px);
-    line-height:1.06;
-    letter-spacing:-.01em;
+    font-family:var(--serif);font-weight:320;
+    font-size:clamp(52px,10.5vw,132px);line-height:1.02;letter-spacing:-.015em;
   }
-  h1 em{font-style:italic;font-weight:300;color:var(--accent)}
-  .lede{
-    margin-top:34px;max-width:34em;
-    font-size:19px;line-height:1.6;color:#3d3831;
+  h1 .beat{display:block}
+  h1 em{font-style:italic;color:var(--gold);font-weight:300}
+  .hero .sub{
+    margin-top:6vh;max-width:36em;font-size:19px;color:#cfc9bd;line-height:1.6;
   }
-  .lede strong{font-weight:600;color:var(--ink)}
-  .scroll-cue{
-    margin-top:56px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  .hero .sub strong{color:var(--ink);font-weight:600}
+  .hero .cue{
+    margin-top:9vh;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);
   }
-  .scroll-cue::after{content:" ↓";color:var(--accent)}
+  .hero .cue::after{content:" ↓";color:var(--gold)}
 
-  /* ---------- sections ---------- */
-  section{padding:64px 0;border-top:1px solid var(--hairline)}
-  .sec-head{
-    display:flex;align-items:baseline;gap:18px;margin-bottom:34px;
+  /* ---------- chapters ---------- */
+  .chapter{padding:15vh 0;border-top:1px solid var(--line);position:relative}
+  .ch-label{
+    font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);
+    font-weight:600;margin-bottom:26px;
   }
-  .sec-num{
-    font-family:var(--serif);font-style:italic;color:var(--accent);font-size:17px;
+  .ch-title{
+    font-family:var(--serif);font-weight:340;
+    font-size:clamp(38px,6vw,68px);line-height:1.08;letter-spacing:-.01em;margin-bottom:34px;
   }
-  .sec-title{
-    font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;
-  }
-  .story p{max-width:36em;margin-bottom:22px;color:#2e2a25}
-  .story p:last-child{margin-bottom:0}
-  .story .drop::first-letter{
-    font-family:var(--serif);font-size:3.1em;line-height:.85;float:left;
-    padding:6px 12px 0 0;color:var(--accent);font-weight:400;
+  .ch-title em{font-style:italic;color:var(--gold)}
+  .chapter p{max-width:38em;color:#cfc9bd;margin-bottom:20px;font-size:18px}
+  .chapter p:last-child{margin-bottom:0}
+  .chapter p strong{color:var(--ink);font-weight:600}
+  .ghost{
+    position:absolute;top:6vh;right:0;
+    font-family:var(--serif);font-style:italic;font-weight:300;
+    font-size:clamp(120px,22vw,260px);line-height:1;color:transparent;
+    -webkit-text-stroke:1px rgba(236,231,223,.10);
+    pointer-events:none;user-select:none;
   }
 
   /* ---------- building rows ---------- */
-  .build{border-top:1px solid var(--hairline)}
-  .build:first-of-type{border-top:none}
-  .build-inner{padding:28px 0}
-  .build h3{
-    font-family:var(--serif);font-weight:480;font-size:28px;line-height:1.2;margin-bottom:8px;
+  .rows{margin-top:14px;border-top:1px solid var(--line)}
+  .row{
+    display:grid;grid-template-columns:1fr auto;gap:8px 32px;align-items:baseline;
+    padding:34px 0;border-bottom:1px solid var(--line);
   }
-  .build h3 .tag{
-    font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--accent);font-weight:600;vertical-align:middle;margin-left:12px;white-space:nowrap;
+  .row h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,4vw,38px);line-height:1.15}
+  .row h3 a{color:var(--ink)}
+  .row h3 a:hover{color:var(--gold);text-decoration:none}
+  .row .tag{
+    font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:600;
+    white-space:nowrap;
   }
-  .build p{max-width:36em;color:#3d3831}
-  .build .visit{
-    display:inline-block;margin-top:14px;font-size:14px;font-weight:600;letter-spacing:.02em;
-  }
-  .build.quiet h3{color:var(--muted);font-style:italic;font-weight:340}
+  .row p{grid-column:1/-1;max-width:40em;color:var(--muted);font-size:16.5px;margin:0}
+  .row.quiet h3{color:var(--muted);font-style:italic;font-weight:320}
 
   /* ---------- principles ---------- */
-  .principles{list-style:none}
+  .principles{list-style:none;margin-top:6px}
   .principles li{
-    font-family:var(--serif);font-size:clamp(22px,3.6vw,30px);font-weight:360;line-height:1.35;
-    padding:20px 0;border-top:1px solid var(--hairline);
-    display:flex;gap:20px;align-items:baseline;
+    font-family:var(--serif);font-weight:340;
+    font-size:clamp(26px,4.6vw,44px);line-height:1.25;letter-spacing:-.01em;
+    padding:26px 0;border-bottom:1px solid var(--line);
+    display:flex;gap:26px;align-items:baseline;
   }
-  .principles li:first-child{border-top:none;padding-top:4px}
+  .principles li:first-child{border-top:1px solid var(--line)}
   .principles .n{
-    font-family:var(--sans);font-size:12px;color:var(--accent);font-weight:600;letter-spacing:.1em;
-    flex:0 0 auto;transform:translateY(-4px);
+    font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:600;
+    flex:0 0 auto;transform:translateY(-6px);
   }
+  .principles em{font-style:italic;color:var(--gold)}
 
-  /* ---------- contact / footer ---------- */
-  .contact p{max-width:36em;color:#2e2a25;margin-bottom:18px}
-  .contact .big{
-    font-family:var(--serif);font-size:clamp(26px,4.5vw,36px);font-weight:400;line-height:1.25;
-  }
+  /* ---------- final chapter ---------- */
+  .final .ch-title{font-size:clamp(44px,8vw,96px)}
+  .final .contact-line{font-size:19px;color:#cfc9bd}
+  .final .contact-line a{font-weight:600}
+
   footer{
-    border-top:1px solid var(--hairline);
-    padding:44px 0 56px;
-    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    border-top:1px solid var(--line);padding:40px 0 52px;
+    display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
     font-size:13px;color:var(--muted);
   }
-  footer .motto{font-family:var(--serif);font-style:italic;font-size:15px;color:#3d3831}
+  footer .motto{font-family:var(--serif);font-style:italic;font-size:16px;color:#cfc9bd}
 
   /* ---------- motion ---------- */
   @media (prefers-reduced-motion:no-preference){
-    .hero > *{animation:rise .9s cubic-bezier(.2,.6,.2,1) both}
-    .hero .lede{animation-delay:.12s}
-    .hero .scroll-cue{animation-delay:.24s}
-    @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    .hero .name,.hero h1 .beat,.hero .sub,.hero .cue{animation:rise 1s cubic-bezier(.2,.6,.2,1) both}
+    .hero h1 .beat:nth-child(2){animation-delay:.14s}
+    .hero .sub{animation-delay:.3s}
+    .hero .cue{animation-delay:.45s}
+    @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.6,.2,1)}
+    .reveal.in{opacity:1;transform:none}
   }
 
   /* ---------- small screens ---------- */
-  @media (max-width:560px){
+  @media (max-width:640px){
     body{font-size:16px}
     .wrap{padding:0 22px}
-    .hero{padding:8vh 0 7vh}
-    .lede{font-size:17.5px}
-    section{padding:48px 0}
-    .topbar .route{display:none}
-    .build h3{font-size:24px}
-    .principles li{gap:14px}
+    .hero .sub{font-size:17.5px}
+    .chapter{padding:11vh 0}
+    .chapter p{font-size:16.5px}
+    .row{grid-template-columns:1fr;padding:28px 0}
+    .row .tag{order:-1}
+    .principles li{gap:16px;padding:22px 0}
+    .ghost{top:3vh}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <header class="topbar">
-    <span class="name">Burhan Aras</span>
-  </header>
 
   <div class="hero">
-    <p class="eyebrow">Builder of products &amp; businesses</p>
-    <h1>My story is real,<br>and <em>yet to be finished.</em></h1>
-    <p class="lede"><strong>I build products and businesses.</strong> Roots in mobile and fintech; AI as leverage, judgment as the job.</p>
-    <p class="scroll-cue">The story so far</p>
+    <div class="wrap">
+      <p class="name">Burhan Aras</p>
+      <h1>
+        <span class="beat">My story is real.</span>
+        <span class="beat">And <em>yet to be finished.</em></span>
+      </h1>
+      <p class="sub"><strong>I build products and businesses.</strong> Roots in mobile and fintech. AI as leverage, judgment as the job.</p>
+      <p class="cue">Chapter one</p>
+    </div>
   </div>
 
-  <section class="story" id="story">
-    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">Story</h2></div>
-    <p class="drop">From Kars to California, the route was never straight and never borrowed. I built my career on mobile products — mostly in fintech, where trust is the whole product and every detail is earned.</p>
-    <p>Today I build for myself: products people pay for, businesses that earn while I sleep, and a story my son will one day read as proof that it can be done from zero.</p>
+  <section class="chapter">
+    <div class="wrap">
+      <span class="ghost" aria-hidden="true">I</span>
+      <p class="ch-label reveal">Chapter I</p>
+      <h2 class="ch-title reveal">From zero,<br><em>by hand.</em></h2>
+      <p class="reveal">From Türkiye to California, the route was never straight and never borrowed. I built my career on mobile products — mostly in fintech, where <strong>trust is the whole product</strong> and every detail is earned.</p>
+      <p class="reveal">Now I build for myself: products people pay for, businesses that earn while I sleep, and proof for my son that it can be done from zero.</p>
+    </div>
   </section>
 
-  <section id="building">
-    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Building now</h2></div>
-
-    <div class="build"><div class="build-inner">
-      <h3>Herodot<span class="tag">Live</span></h3>
-      <p>Short audiobooks in many languages — a whole book in the time of a coffee. Written and voiced entirely by AI, switching language mid-sentence without losing your place.</p>
-      <a class="visit" href="https://northscalesoft.github.io/herodot-mvp/">Visit Herodot →</a>
-    </div></div>
-
-    <div class="build"><div class="build-inner">
-      <h3>iOS System Design<span class="tag">The book</span></h3>
-      <p>A timeless guide: twenty-one case studies on how great iOS apps are architected, written to outlive frameworks and fashions.</p>
-    </div></div>
-
-    <div class="build quiet"><div class="build-inner">
-      <h3>And a few quiet things.</h3>
-      <p>Not everything needs an audience before it needs revenue.</p>
-    </div></div>
+  <section class="chapter">
+    <div class="wrap">
+      <span class="ghost" aria-hidden="true">II</span>
+      <p class="ch-label reveal">Chapter II</p>
+      <h2 class="ch-title reveal">Building <em>now.</em></h2>
+      <div class="rows">
+        <div class="row reveal">
+          <h3><a href="https://northscalesoft.github.io/herodot-mvp/">Herodot →</a></h3>
+          <span class="tag">Live</span>
+          <p>Short audiobooks in many languages — a whole book in the time of a coffee. Written and voiced entirely by AI, switching language mid-sentence without losing your place.</p>
+        </div>
+        <div class="row reveal">
+          <h3>iOS System Design</h3>
+          <span class="tag">The book</span>
+          <p>A timeless guide: twenty-one case studies on how great iOS apps are architected, written to outlive frameworks and fashions.</p>
+        </div>
+        <div class="row quiet reveal">
+          <h3>And a few quiet things.</h3>
+          <span class="tag">Undisclosed</span>
+          <p>Not everything needs an audience before it needs revenue.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section id="principles">
-    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Principles</h2></div>
-    <ul class="principles">
-      <li><span class="n">I</span>Build real things, for real people.</li>
-      <li><span class="n">II</span>Revenue is the proof; everything else is opinion.</li>
-      <li><span class="n">III</span>Let AI do the typing. Humans do the judging.</li>
-      <li><span class="n">IV</span>Patience is a position.</li>
-    </ul>
+  <section class="chapter">
+    <div class="wrap">
+      <span class="ghost" aria-hidden="true">III</span>
+      <p class="ch-label reveal">Chapter III</p>
+      <h2 class="ch-title reveal">How I <em>operate.</em></h2>
+      <ul class="principles">
+        <li class="reveal"><span class="n">01</span><span>Build real things, for <em>real people.</em></span></li>
+        <li class="reveal"><span class="n">02</span><span>Revenue is the proof. <em>Everything else is opinion.</em></span></li>
+        <li class="reveal"><span class="n">03</span><span>Let AI do the typing. <em>Humans do the judging.</em></span></li>
+        <li class="reveal"><span class="n">04</span><span>Patience is <em>a position.</em></span></li>
+      </ul>
+    </div>
   </section>
 
-  <section class="contact" id="contact">
-    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Contact</h2></div>
-    <p class="big">For partnerships, investments, or a good conversation about building —</p>
-    <p><a href="https://github.com/burhanaras">github.com/burhanaras</a></p>
+  <section class="chapter final">
+    <div class="wrap">
+      <span class="ghost" aria-hidden="true">IV</span>
+      <p class="ch-label reveal">Chapter IV</p>
+      <h2 class="ch-title reveal">Yet to<br><em>be written.</em></h2>
+      <p class="contact-line reveal">For partnerships, investments, or a good conversation about building — <a href="https://github.com/burhanaras">github.com/burhanaras</a></p>
+    </div>
   </section>
 
-  <footer>
-    <span class="motto">“My story is real, and yet to be finished.”</span>
-    <span>© Burhan Aras</span>
-  </footer>
+  <div class="wrap">
+    <footer>
+      <span class="motto">“My story is real, and yet to be finished.”</span>
+      <span>© Burhan Aras</span>
+    </footer>
+  </div>
 
-</div>
+<script>
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function(el){ io.observe(el); });
+    setTimeout(function(){ els.forEach(function(el){ el.classList.add('in'); }); }, 3000);
+  })();
+</script>
 </body>
 </html>
