@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burhan Aras — My story is real, and yet to be finished.</title>
+<meta name="description" content="Burhan Aras builds products and businesses. Roots in mobile and fintech; AI as leverage, judgment as the job.">
+<meta property="og:title" content="Burhan Aras">
+<meta property="og:description" content="My story is real, and yet to be finished. I build products and businesses.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,560;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#faf8f4;
+    --ink:#191613;
+    --muted:#6f6a61;
+    --accent:#1e4d3a;
+    --hairline:#e3ddd2;
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--accent);color:var(--paper)}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  .wrap{max-width:760px;margin:0 auto;padding:0 28px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+    padding:34px 0 0;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  }
+  .topbar .name{color:var(--ink);font-weight:600}
+  .topbar .route{white-space:nowrap}
+
+  /* ---------- hero ---------- */
+  .hero{padding:11vh 0 9vh}
+  .eyebrow{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);
+    font-weight:600;margin-bottom:28px;
+  }
+  h1{
+    font-family:var(--serif);
+    font-weight:340;
+    font-size:clamp(44px,8.5vw,84px);
+    line-height:1.06;
+    letter-spacing:-.01em;
+  }
+  h1 em{font-style:italic;font-weight:300;color:var(--accent)}
+  .lede{
+    margin-top:34px;max-width:34em;
+    font-size:19px;line-height:1.6;color:#3d3831;
+  }
+  .lede strong{font-weight:600;color:var(--ink)}
+  .scroll-cue{
+    margin-top:56px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  }
+  .scroll-cue::after{content:" ↓";color:var(--accent)}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0;border-top:1px solid var(--hairline)}
+  .sec-head{
+    display:flex;align-items:baseline;gap:18px;margin-bottom:34px;
+  }
+  .sec-num{
+    font-family:var(--serif);font-style:italic;color:var(--accent);font-size:17px;
+  }
+  .sec-title{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;
+  }
+  .story p{max-width:36em;margin-bottom:22px;color:#2e2a25}
+  .story p:last-child{margin-bottom:0}
+  .story .drop::first-letter{
+    font-family:var(--serif);font-size:3.1em;line-height:.85;float:left;
+    padding:6px 12px 0 0;color:var(--accent);font-weight:400;
+  }
+
+  /* ---------- building rows ---------- */
+  .build{border-top:1px solid var(--hairline)}
+  .build:first-of-type{border-top:none}
+  .build-inner{padding:28px 0}
+  .build h3{
+    font-family:var(--serif);font-weight:480;font-size:28px;line-height:1.2;margin-bottom:8px;
+  }
+  .build h3 .tag{
+    font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;vertical-align:middle;margin-left:12px;white-space:nowrap;
+  }
+  .build p{max-width:36em;color:#3d3831}
+  .build .visit{
+    display:inline-block;margin-top:14px;font-size:14px;font-weight:600;letter-spacing:.02em;
+  }
+  .build.quiet h3{color:var(--muted);font-style:italic;font-weight:340}
+
+  /* ---------- principles ---------- */
+  .principles{list-style:none}
+  .principles li{
+    font-family:var(--serif);font-size:clamp(22px,3.6vw,30px);font-weight:360;line-height:1.35;
+    padding:20px 0;border-top:1px solid var(--hairline);
+    display:flex;gap:20px;align-items:baseline;
+  }
+  .principles li:first-child{border-top:none;padding-top:4px}
+  .principles .n{
+    font-family:var(--sans);font-size:12px;color:var(--accent);font-weight:600;letter-spacing:.1em;
+    flex:0 0 auto;transform:translateY(-4px);
+  }
+
+  /* ---------- contact / footer ---------- */
+  .contact p{max-width:36em;color:#2e2a25;margin-bottom:18px}
+  .contact .big{
+    font-family:var(--serif);font-size:clamp(26px,4.5vw,36px);font-weight:400;line-height:1.25;
+  }
+  footer{
+    border-top:1px solid var(--hairline);
+    padding:44px 0 56px;
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    font-size:13px;color:var(--muted);
+  }
+  footer .motto{font-family:var(--serif);font-style:italic;font-size:15px;color:#3d3831}
+
+  /* ---------- motion ---------- */
+  @media (prefers-reduced-motion:no-preference){
+    .hero > *{animation:rise .9s cubic-bezier(.2,.6,.2,1) both}
+    .hero .lede{animation-delay:.12s}
+    .hero .scroll-cue{animation-delay:.24s}
+    @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  }
+
+  /* ---------- small screens ---------- */
+  @media (max-width:560px){
+    body{font-size:16px}
+    .wrap{padding:0 22px}
+    .hero{padding:8vh 0 7vh}
+    .lede{font-size:17.5px}
+    section{padding:48px 0}
+    .topbar .route{display:none}
+    .build h3{font-size:24px}
+    .principles li{gap:14px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <span class="name">Burhan Aras</span>
+    <span class="route">Kars → California</span>
+  </header>
+
+  <div class="hero">
+    <p class="eyebrow">Builder of products &amp; businesses</p>
+    <h1>My story is real,<br>and <em>yet to be finished.</em></h1>
+    <p class="lede"><strong>I build products and businesses.</strong> Roots in mobile and fintech; AI as leverage, judgment as the job.</p>
+    <p class="scroll-cue">The story so far</p>
+  </div>
+
+  <section class="story" id="story">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">Story</h2></div>
+    <p class="drop">From Kars to California, the route was never straight and never borrowed. I built my career on mobile products — mostly in fintech, where trust is the whole product and every detail is earned.</p>
+    <p>Today I build for myself: products people pay for, businesses that earn while I sleep, and a story my son will one day read as proof that it can be done from zero.</p>
+  </section>
+
+  <section id="building">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Building now</h2></div>
+
+    <div class="build"><div class="build-inner">
+      <h3>Herodot<span class="tag">Live</span></h3>
+      <p>Short audiobooks in many languages — a whole book in the time of a coffee. Written and voiced entirely by AI, switching language mid-sentence without losing your place.</p>
+      <a class="visit" href="https://northscalesoft.github.io/herodot-mvp/">Visit Herodot →</a>
+    </div></div>
+
+    <div class="build"><div class="build-inner">
+      <h3>iOS System Design<span class="tag">The book</span></h3>
+      <p>A timeless guide: twenty-one case studies on how great iOS apps are architected, written to outlive frameworks and fashions.</p>
+    </div></div>
+
+    <div class="build quiet"><div class="build-inner">
+      <h3>And a few quiet things.</h3>
+      <p>Not everything needs an audience before it needs revenue.</p>
+    </div></div>
+  </section>
+
+  <section id="principles">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Principles</h2></div>
+    <ul class="principles">
+      <li><span class="n">I</span>Build real things, for real people.</li>
+      <li><span class="n">II</span>Revenue is the proof; everything else is opinion.</li>
+      <li><span class="n">III</span>Let AI do the typing. Humans do the judging.</li>
+      <li><span class="n">IV</span>Patience is a position.</li>
+    </ul>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Contact</h2></div>
+    <p class="big">For partnerships, investments, or a good conversation about building —</p>
+    <p><a href="https://github.com/burhanaras">github.com/burhanaras</a></p>
+  </section>
+
+  <footer>
+    <span class="motto">“My story is real, and yet to be finished.”</span>
+    <span>© Burhan Aras</span>
+  </footer>
+
+</div>
+</body>
+</html>
